@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis Dashboard - Drug Reviews</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>body { font-family: 'Poppins', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen py-10 px-4 flex justify-center">
+
+    <div class="w-full max-w-4xl space-y-6">
+        <!-- Main Header -->
+        <header class="text-center bg-gradient-to-r from-blue-800 to-blue-600 p-8 rounded-2xl shadow-xl text-white">
+            <h1 class="text-2xl font-bold mb-1">📊 Sentimen Analisis Obat</h1>
+            <p class="text-xs text-blue-100 font-light">Metode Naive Bayes & CRISP-DM Framework</p>
+        </header>
+
+        <!-- ================= PANEL UTAMA INPUT & FILTER ================= -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 space-y-6">
+            <h3 class="text-lg font-semibold text-blue-900 border-l-4 border-blue-600 pl-3">Form Penelusuran Rekam Medis Obat</h3>
+            
+            <!-- Dropdown: Nama Obat -->
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Pilih Nama Obat dari Dataset:</label>
+                <select id="drugSelect" class="w-full p-3.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-100 cursor-pointer">
+                    <option value="" disabled selected>Memuat data obat...</option>
+                </select>
+            </div>
+
+            <!-- Filter Sentimen 3 Kelas -->
+            <div id="sentimentFilterContainer" class="hidden space-y-2">
+                <label class="block text-sm font-medium text-slate-700">Filter Kelas Sentimen Responden:</label>
+                <div class="grid grid-cols-4 gap-2">
+                    <button type="button" data-filter="ALL" class="filter-btn py-2.5 px-4 text-xs font-bold rounded-xl border border-blue-200 bg-blue-600 text-white transition-all shadow-sm">
+                        SEMUA
+                    </button>
+                    <button type="button" data-filter="POSITIVE" class="filter-btn py-2.5 px-4 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-green-50 hover:text-green-700 hover:border-green-200 transition-all">
+                        🟢 POSITIF
+                    </button>
+                    <button type="button" data-filter="NEUTRAL" class="filter-btn py-2.5 px-4 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition-all">
+                        🟡 NETRAL
+                    </button>
+                    <button type="button" data-filter="NEGATIVE" class="filter-btn py-2.5 px-4 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition-all">
+                        🔴 NEGATIF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= DASHBOARD HASIL & TABEL DATA ================= -->
+        <div id="resultsContainer" class="space-y-6 hidden">
+            <!-- Tabel Data Informasi Detail Pasien -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 bg-slate-50">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        📋 Tabel Informasi Detail Pasien (<span id="tableDrugName" class="text-blue-700">-</span>)
+                    </h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="p-4 w-28">ID Pasien</th>
+                                <th class="p-4 w-44">Produsen / Manufaktur</th>
+                                <th class="p-4">Isi Teks Ulasan</th>
+                                <th class="p-4 w-24 text-center">Skor Rating</th>
+                                <th class="p-4 w-32 text-center">Label Sentimen Asli</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviewTableBody" class="text-sm divide-y divide-slate-200 bg-white">
+                            <!-- Data dimuat real-time via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='Script.js') }}"></script>
+</body>
+</html>
